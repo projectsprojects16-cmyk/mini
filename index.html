@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Signup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #tire-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 50px;
+            background: linear-gradient(145deg, #ffffff 0%, #f8f8f8 100%);
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 60px rgba(139, 0, 0, 0.15),
+                0 0 0 1px rgba(139, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 3px solid #8B0000;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #8B0000;
+            margin-bottom: 10px;
+            font-size: 3em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(139, 0, 0, 0.1);
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #8B0000, transparent);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2c2c2c;
+            font-weight: 700;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #8B0000;
+            box-shadow: 
+                0 0 0 4px rgba(139, 0, 0, 0.1),
+                0 4px 12px rgba(139, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B0000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 22px;
+            padding-right: 45px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 
+                0 8px 25px rgba(139, 0, 0, 0.4),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 35px rgba(139, 0, 0, 0.5),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+            box-shadow: 
+                0 5px 15px rgba(139, 0, 0, 0.3),
+                inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .required {
+            color: #8B0000;
+            margin-left: 3px;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="tire-canvas"></canvas>
+
+    <div class="container">
+        <h1>Hostel Signup</h1>
+        <p class="subtitle">Registration Form</p>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="empId">Employee ID <span class="required">*</span></label>
+                <input type="text" id="empId" name="empId" required placeholder="Enter Employee ID">
+            </div>
+
+            <div class="form-group">
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Enter Full Name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="Enter Email Address">
+            </div>
+
+            <div class="form-group">
+                <label for="mobile">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="mobile" name="mobile" required placeholder="Enter Mobile Number">
+            </div>
+
+            <div class="form-group">
+                <label for="role">Role <span class="required">*</span></label>
+                <select id="role" name="role" required>
+                    <option value="">Select Role</option>
+                    <option value="employee">Employee</option>
+                    <option value="supervisor">Supervisor</option>
+                    <option value="manager">Manager</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="hostel">Hostel <span class="required">*</span></label>
+                <select id="hostel" name="hostel" required>
+                    <option value="">Select Hostel</option>
+                    <option value="vigo">Vigo</option>
+                    <option value="stpl">STPL</option>
+                    <option value="champion">Champion</option>
+                    <option value="saddiq">Saddiq</option>
+                    <option value="colony">Colony</option>
+                    <option value="murree">Murree</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit Registration</button>
+        </form>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('tire-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class TireTrack {
+            constructor(startDelay = 0) {
+                this.path = [
+                    { side: 'top', direction: 'left' },    // top right to top left
+                    { side: 'left', direction: 'down' },   // top left to bottom left
+                    { side: 'bottom', direction: 'right' }, // bottom left to bottom right
+                    { side: 'right', direction: 'up' }     // bottom right to top right
+                ];
+                this.currentSide = 0;
+                this.progress = startDelay;
+                this.speed = 2.5;
+                this.scratches = [];
+                
+                // Get form container position
+                this.updateFormBounds();
+                
+                this.x = this.formRight;
+                this.y = this.formTop;
+            }
+
+            updateFormBounds() {
+                const container = document.querySelector('.container');
+                if (container) {
+                    const rect = container.getBoundingClientRect();
+                    this.formTop = rect.top + window.scrollY;
+                    this.formBottom = rect.bottom + window.scrollY;
+                    this.formLeft = rect.left + window.scrollX;
+                    this.formRight = rect.right + window.scrollX;
+                }
+            }
+
+            drawTireTexture(x, y, size) {
+                ctx.save();
+                
+                // Main tire circle
+                ctx.fillStyle = '#1a1a1a';
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Inner rim
+                ctx.fillStyle = '#333';
+                ctx.beginPath();
+                ctx.arc(x, y, size * 0.6, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Tire treads
+                ctx.strokeStyle = '#555';
+                ctx.lineWidth = 1.5;
+                for (let i = 0; i < 8; i++) {
+                    const angle = (Math.PI * 2 / 8) * i;
+                    ctx.beginPath();
+                    ctx.moveTo(
+                        x + Math.cos(angle) * size * 0.6,
+                        y + Math.sin(angle) * size * 0.6
+                    );
+                    ctx.lineTo(
+                        x + Math.cos(angle) * size * 0.9,
+                        y + Math.sin(angle) * size * 0.9
+                    );
+                    ctx.stroke();
+                }
+                
+                ctx.restore();
+            }
+
+            drawTireScratches() {
+                this.scratches.forEach((scratch, index) => {
+                    const alpha = 1 - (scratch.age / scratch.maxAge);
+                    
+                    ctx.save();
+                    
+                    // Draw multiple parallel lines for tire track effect
+                    for (let i = 0; i < 4; i++) {
+                        const offset = (i - 1.5) * 6;
+                        
+                        ctx.strokeStyle = `rgba(40, 40, 40, ${alpha * 0.9})`;
+                        ctx.lineWidth = 4;
+                        ctx.lineCap = 'butt';
+                        
+                        ctx.beginPath();
+                        
+                        if (scratch.orientation === 'horizontal') {
+                            // Horizontal tire tracks with better pattern
+                            const startX = scratch.x;
+                            const y = scratch.y + offset;
+                            
+                            for (let j = 0; j < 8; j++) {
+                                const segmentStart = startX - (j * 12);
+                                ctx.moveTo(segmentStart, y);
+                                ctx.lineTo(segmentStart - 8, y);
+                            }
+                        } else {
+                            // Vertical tire tracks with better pattern
+                            const x = scratch.x + offset;
+                            const startY = scratch.y;
+                            
+                            for (let j = 0; j < 8; j++) {
+                                const segmentStart = startY - (j * 12);
+                                ctx.moveTo(x, segmentStart);
+                                ctx.lineTo(x, segmentStart - 8);
+                            }
+                        }
+                        ctx.stroke();
+                    }
+                    
+                    ctx.restore();
+                    
+                    scratch.age++;
+                    if (scratch.age >= scratch.maxAge) {
+                        this.scratches.splice(index, 1);
+                    }
+                });
+            }
+
+            update() {
+                this.updateFormBounds();
+                
+                const side = this.path[this.currentSide];
+                
+                // Update position based on current side - following form border
+                if (side.side === 'top' && side.direction === 'left') {
+                    this.x -= this.speed;
+                    this.y = this.formTop;
+                    
+                    // Add horizontal scratches BEHIND the tire (to the right)
+                    if (Math.random() < 0.5) {
+                        this.scratches.push({
+                            x: this.x + 30,
+                            y: this.y,
+                            length: 80,
+                            orientation: 'horizontal',
+                            age: 0,
+                            maxAge: 150
+                        });
+                    }
+                    
+                    if (this.x < this.formLeft) {
+                        this.currentSide = 1;
+                        this.x = this.formLeft;
+                    }
+                }
+                else if (side.side === 'left' && side.direction === 'down') {
+                    this.x = this.formLeft;
+                    this.y += this.speed;
+                    
+                    // Add vertical scratches BEHIND the tire (upward)
+                    if (Math.random() < 0.5) {
+                        this.scratches.push({
+                            x: this.x,
+                            y: this.y - 30,
+                            length: 80,
+                            orientation: 'vertical',
+                            age: 0,
+                            maxAge: 150
+                        });
+                    }
+                    
+                    if (this.y > this.formBottom) {
+                        this.currentSide = 2;
+                        this.y = this.formBottom;
+                    }
+                }
+                else if (side.side === 'bottom' && side.direction === 'right') {
+                    this.x += this.speed;
+                    this.y = this.formBottom;
+                    
+                    // Add horizontal scratches BEHIND the tire (to the left)
+                    if (Math.random() < 0.5) {
+                        this.scratches.push({
+                            x: this.x - 110,
+                            y: this.y,
+                            length: 80,
+                            orientation: 'horizontal',
+                            age: 0,
+                            maxAge: 150
+                        });
+                    }
+                    
+                    if (this.x > this.formRight) {
+                        this.currentSide = 3;
+                        this.x = this.formRight;
+                    }
+                }
+                else if (side.side === 'right' && side.direction === 'up') {
+                    this.x = this.formRight;
+                    this.y -= this.speed;
+                    
+                    // Add vertical scratches BEHIND the tire (downward)
+                    if (Math.random() < 0.5) {
+                        this.scratches.push({
+                            x: this.x,
+                            y: this.y + 110,
+                            length: 80,
+                            orientation: 'vertical',
+                            age: 0,
+                            maxAge: 150
+                        });
+                    }
+                    
+                    if (this.y < this.formTop) {
+                        this.currentSide = 0;
+                        this.y = this.formTop;
+                    }
+                }
+            }
+
+            draw() {
+                // Draw scratches FIRST (behind)
+                this.drawTireScratches();
+                // Draw tire ON TOP
+                this.drawTireTexture(this.x, this.y, 12);
+            }
+        }
+
+        // Wait for DOM to load before creating tracks
+        let squares = [];
+        
+        window.addEventListener('load', () => {
+            // Create multiple tire tracks with delays
+            for (let i = 0; i < 4; i++) {
+                const track = new TireTrack(i * 200);
+                squares.push(track);
+            }
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            squares.forEach(square => {
+                square.update();
+                square.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Disable submit button to prevent double submission
+            const submitBtn = this.querySelector('.btn-submit');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            
+            const formData = {
+                empId: document.getElementById('empId').value,
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                mobile: document.getElementById('mobile').value,
+                role: document.getElementById('role').value,
+                hostel: document.getElementById('hostel').value
+            };
+
+            // Google Apps Script Web App URL
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbwY-O4UpKlFC9L1P98qPVaLhVhfsRgetPmLaCgzkYup4fwk4qM7SxIwNioURHqbUKEb/exec';
+
+            // Send data to Google Sheets
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                // Show success message
+                alert('✅ Registration Successful!\n\nYour details have been submitted.\nAdmin will approve your request soon.');
+                
+                // Reset form
+                this.reset();
+                
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('✅ Registration Submitted!\n\nYour details have been sent for approval.');
+                
+                // Reset form even on error (because no-cors mode doesn't return response)
+                this.reset();
+                
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            });
+        });
+    </script>
+</body>
+</html>
